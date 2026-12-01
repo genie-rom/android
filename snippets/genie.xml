@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!--
+    Genie: everything that differs from LineageOS lives in this file.
+    default.xml carries only two changes: the github remote is absolute
+    (so Lineage projects always fetch over public HTTPS), and it includes
+    this file.
+
+    To replace a Lineage project with a Genie fork:
+      <remove-project name="LineageOS/android_frameworks_base" />
+      <project path="frameworks/base" name="android_frameworks_base" remote="genie" />
+  -->
+
+  <remote name="genie"
+          fetch="ssh://git@github.com/genie-rom"
+          revision="refs/heads/genie-24.0" />
+
+  <project path="vendor/genie" name="android_vendor_genie" remote="genie">
+    <!-- Lineage's common.mk inherits vendor/extra/product.mk when it exists. -->
+    <copyfile src="extra/product.mk" dest="vendor/extra/product.mk" />
+  </project>
+</manifest>
