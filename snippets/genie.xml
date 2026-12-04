@@ -19,4 +19,6 @@
     <!-- Lineage's common.mk inherits vendor/extra/product.mk when it exists. -->
     <copyfile src="extra/product.mk" dest="vendor/extra/product.mk" />
   </project>
+  <!-- Devices beyond Lineage's own list, one snippet each. -->
+  <include name="snippets/genie-lavender.xml" />
 </manifest>

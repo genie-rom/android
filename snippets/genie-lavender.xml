@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!--
+    Redmi Note 7 (lavender, sdm660, arm64) on Android 17.
+    Device, kernel and proprietary files from LavenderLabz (their manifest:
+    github.com/LavenderLabz/manifest), which fold crDroid's sdm660-common tree
+    into one device tree. Most of it is pix106's sdm660 work, shared with
+    crDroid's official lavender build. hardware/qcom-caf/sdm660/{audio,display,
+    media}, hardware/qcom-caf/common and device/qcom/sepolicy-legacy-um come
+    from Lineage's own manifest.
+
+    Pinned to exact commits (upstream= names the branch they track). Update on
+    purpose: bump revision, re-check proprietary files against the pinned
+    hashes in device/xiaomi/lavender/proprietary-files.txt.
+    Lunch target: lineage_lavender-cp2a-userdebug.
+  -->
+  <project path="device/xiaomi/lavender" name="LavenderLabz/device_xiaomi_lavender"
+           remote="github" revision="392766673105dde3ae9b88c083b268307803403c" upstream="17.0" />
+  <project path="kernel/xiaomi/sdm660" name="LavenderLabz/kernel_xiaomi_sdm660"
+           remote="github" revision="12785085ff1b3059db1935b4c6d65bb4e7594a3c" upstream="main" />
+  <project path="vendor/xiaomi/lavender" name="LavenderLabz/vendor_xiaomi_lavender"
+           remote="github" revision="fcb8e6afff26a2bc6cf571773224f23098a700d1" upstream="17.0" />
+  <project path="hardware/qcom-caf/sdm660/camera" name="pix106/android_hardware_qcom-caf_camera"
+           remote="github" revision="64fd1ba8e97d371670b12bb079ed7b43a4169fa2"
+           upstream="sdm660-4.19-12.2.1.r1-sdm660-commonized" />
+  <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi"
+           remote="github" revision="6e2817c4ae7c381d692c30e4165ab9017afa5afc" upstream="lineage-24.0" />
+</manifest>
