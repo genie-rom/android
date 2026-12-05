@@ -1,9 +1,10 @@
 Genie
 =====
 
-Genie is a voice-first Android OS. Long-press power, say what you want, and an
-on-device agent operates the phone for you: it reads the screen, taps, types,
-scrolls and opens apps until the task is done. It asks before anything risky,
+Genie is an AI-first Android OS: an AI agent is part of the system, not an app
+on top of it. Long-press power, say what you want, and the agent operates the
+phone for you: it reads the screen, taps, types, scrolls and opens apps until
+the task is done. It asks before anything risky,
 like sending, paying, booking or deleting.
 
 Genie is built on [LineageOS](https://lineageos.org) 24 (Android 17). This
