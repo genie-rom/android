@@ -4,16 +4,15 @@ Genie
 Genie is an AI-first Android OS: an AI agent is part of the system, not an app
 on top of it. Long-press power, say what you want, and the agent operates the
 phone for you: it reads the screen, taps, types, scrolls and opens apps until
-the task is done. It asks before anything risky,
-like sending, paying, booking or deleting.
+the task is done. It asks before anything risky, like sending, paying, booking
+or deleting.
 
 Genie is built on [LineageOS](https://lineageos.org) 24 (Android 17). This
 repository is its `repo` manifest.
 
 Website: [genieos.si](https://genieos.si)
 
-> **Status: early.** Genie boots and runs on the Redmi Note 7 (`lavender`) and
-> the Android emulator. There are no prebuilt downloads yet; build it from source.
+> **Status: early.** There are no prebuilt downloads yet; build it from source.
 
 
 What's in Genie
@@ -44,65 +43,27 @@ repo sync
 ```
 
 This syncs the platform only: LineageOS plus Genie. Devices are added on demand
-(see below).
+when you build (see below).
 
 
 Building
 --------
 
-### Emulator (x86_64)
+Genie is LineageOS underneath, so it follows LineageOS's device model: the
+manifest never lists devices, and each device brings its own repositories.
 
 ```
 source build/envsetup.sh
-lunch lineage_sdk_phone_x86_64-cp2a-userdebug
-m && m emu_img_zip
-```
-
-The system image zip lands in `out/target/product/emu64x/`.
-
-### A phone
-
-Genie is LineageOS underneath, so it follows LineageOS's device model. The
-manifest never lists devices; each device brings its own repositories.
-
-- **Devices LineageOS supports**: `lunch` fetches the device tree, kernel and
-  their dependencies automatically through LineageOS's roomservice:
-
-  ```
-  source build/envsetup.sh
-  breakfast <codename>
-  ```
-
-  Proprietary files come from your phone (`./extract-files.py` in the device
-  tree) or from TheMuppets, exactly as in the
-  [LineageOS build guide](https://wiki.lineageos.org/build_guides).
-
-- **Other devices** come from the
-  [genie-rom/android_devices](https://github.com/genie-rom/android_devices)
-  registry: one local manifest per device, pointing at that device's sources.
-
-  ```
-  source build/envsetup.sh
-  genie_device lavender
-  ```
-
-Then build a flashable zip:
-
-```
+breakfast <codename>      # a device LineageOS supports: fetched by LineageOS's roomservice
+genie_device <codename>   # any other device: fetched from genie-rom/android_devices
 m bacon
 ```
 
-The zip and recovery image land in `out/target/product/<codename>/`. Install it
-like LineageOS: flash the recovery, format data, and `adb sideload` the zip.
+Proprietary files come from the device or a ROM zip (`./extract-files.py` in the
+device tree), as in the [LineageOS build guides](https://wiki.lineageos.org/build_guides).
+The flashable zip and recovery image land in `out/target/product/<codename>/`.
 
-
-Supported devices
------------------
-
-| Device | Codename | Sources | Status |
-|---|---|---|---|
-| Android emulator | `sdk_phone_x86_64` | LineageOS | Daily test target |
-| Redmi Note 7 | `lavender` | crDroid's device sources, via `android_devices` | Boots and runs |
+Supported devices and per-device build and install guides live in the Genie wiki.
 
 
 How this manifest differs from LineageOS
@@ -133,11 +94,11 @@ Credits and license
 -------------------
 
 Genie stands on the work of the [Android Open Source Project](https://source.android.com),
-[LineageOS](https://lineageos.org), and, for the Redmi Note 7,
-[crDroid](https://crdroid.net) and the sdm660 device maintainers.
+[LineageOS](https://lineageos.org), and the device maintainers whose sources it
+builds on.
 
 Genie is an independent project and is not affiliated with or endorsed by
-LineageOS, crDroid, Google or Xiaomi.
+LineageOS, Google or any device maker.
 
 This manifest is licensed under the Apache License 2.0, like the LineageOS
 manifest it is based on. Each project it lists keeps its own license.
