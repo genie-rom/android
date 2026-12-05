@@ -6,28 +6,38 @@
     (so Lineage projects always fetch over public HTTPS), and it includes
     this file.
 
+    This manifest is the platform only, the same for every device. Devices
+    are not listed here: Lineage-supported devices come from Lineage's own
+    roomservice (lunch fetches them), others from genie-rom/android_devices.
+
     To replace a Lineage project with a Genie fork:
       <remove-project name="LineageOS/android_frameworks_base" />
       <project path="frameworks/base" name="android_frameworks_base" remote="genie" />
+    Forks must stay device-neutral: a fix found on one device is only
+    allowed here if it is harmless on every other device.
   -->
 
   <remote name="genie"
-          fetch="ssh://git@github.com/genie-rom"
+          fetch="https://github.com/genie-rom"
           revision="refs/heads/genie-24.0" />
 
   <project path="vendor/genie" name="android_vendor_genie" remote="genie">
     <!-- Lineage's common.mk inherits vendor/extra/product.mk when it exists. -->
     <copyfile src="extra/product.mk" dest="vendor/extra/product.mk" />
   </project>
-  <!-- Forks of Lineage projects (see DESIGN.md, "Forked projects"). -->
+
+  <!-- Forks of Lineage projects, pinned; upstream= names the branch they track. -->
+
+  <!-- libwfdservice_shim links libaudiobase: AudioSystem moved there in
+       Android 17. Needed by devices that ship the Wi-Fi Display blob. -->
   <remove-project name="LineageOS/android_hardware_lineage_compat" />
   <project path="hardware/lineage/compat" name="android_hardware_lineage_compat" remote="genie"
            revision="914f0dec5b07c32c5640fa71955109452ae76899" upstream="genie-24.0" />
-  <!-- crDroid's cgroup revert: 4.19 kernels lack the cgroup v2 freezer. -->
+
+  <!-- Revert of AOSP 70daa285: a cgroup controller the kernel lacks (no cgroup v2
+       freezer before Linux 5.2) is a warning again, not a boot failure. Lets
+       4.x-kernel devices boot; no effect on newer kernels. -->
   <remove-project name="LineageOS/android_system_core" />
   <project path="system/core" name="android_system_core" remote="genie" groups="pdk"
            revision="18adfaba2f87190e4628aa0d5d0129cc107f0001" upstream="genie-24.0" />
-
-  <!-- Devices beyond Lineage's own list, one snippet each. -->
-  <include name="snippets/genie-lavender.xml" />
 </manifest>
