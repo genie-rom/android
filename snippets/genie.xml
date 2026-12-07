@@ -26,6 +26,19 @@
     <copyfile src="extra/product.mk" dest="vendor/extra/product.mk" />
   </project>
 
+  <!-- Google apps (Play Store, Play services) from MindTheGapps; cinnamonbun is
+       their Android 17 branch. Synced and built in by default. To leave them
+       out, set WITH_GMS := false (see vendor/genie/genie.mk), or skip the
+       sync by adding ",-gapps" to repo init's group list (default,-gapps).
+       Several blobs are Git LFS objects, so repo init needs its git-lfs
+       option. -->
+  <remote name="mindthegapps"
+          fetch="https://gitlab.com/MindTheGapps" />
+
+  <project path="vendor/gapps" name="vendor_gapps" remote="mindthegapps"
+           revision="bfa45ac32a845d5fa429e652bcd7f97cb9154527" upstream="cinnamonbun"
+           clone-depth="1" groups="gapps" />
+
   <!-- Forks of Lineage projects, pinned; upstream= names the branch they track. -->
 
   <!-- libwfdservice_shim links libaudiobase: AudioSystem moved there in
