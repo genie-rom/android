@@ -1,5 +1,5 @@
-Genie
-=====
+Genie OS
+========
 
 Genie is an AI-first Android OS: an AI agent is part of the system, not an app
 on top of it. Long-press power, say what you want, and the agent operates the
