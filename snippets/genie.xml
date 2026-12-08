@@ -47,13 +47,6 @@
   <project path="hardware/lineage/compat" name="android_hardware_lineage_compat" remote="genie"
            revision="914f0dec5b07c32c5640fa71955109452ae76899" upstream="genie-24.0" />
 
-  <!-- Revert of AOSP 70daa285: a cgroup controller the kernel lacks (no cgroup v2
-       freezer before Linux 5.2) is a warning again, not a boot failure. Lets
-       4.x-kernel devices boot; no effect on newer kernels. -->
-  <remove-project name="LineageOS/android_system_core" />
-  <project path="system/core" name="android_system_core" remote="genie" groups="pdk"
-           revision="18adfaba2f87190e4628aa0d5d0129cc107f0001" upstream="genie-24.0" />
-
   <!-- Setup wizard: Genie's own page order. Google's flow goes straight to
        the finish page, and Lineage's restore, location, device, recovery,
        Lineage settings, theme and navigation pages are dropped. Tracks the
