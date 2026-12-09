@@ -105,4 +105,5 @@ Genie is an independent project and is not affiliated with or endorsed by
 LineageOS, Google or any device maker.
 
 This manifest is licensed under the Apache License 2.0, like the LineageOS
-manifest it is based on. Each project it lists keeps its own license.
+manifest it is based on (see [LICENSE](LICENSE)). Each project it lists keeps
+its own license.
