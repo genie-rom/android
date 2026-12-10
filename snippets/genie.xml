@@ -24,6 +24,8 @@
   <project path="vendor/genie" name="android_vendor_genie" remote="genie">
     <!-- Lineage's common.mk inherits vendor/extra/product.mk when it exists. -->
     <copyfile src="extra/product.mk" dest="vendor/extra/product.mk" />
+    <!-- Board settings, read after the device's BoardConfig.mk. -->
+    <copyfile src="extra/BoardConfigExtra.mk" dest="vendor/extra/BoardConfigExtra.mk" />
   </project>
 
   <!-- Google apps (Play Store, Play services) from MindTheGapps; cinnamonbun is
