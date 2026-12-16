@@ -56,4 +56,12 @@
        the next repo sync. -->
   <remove-project name="LineageOS/android_packages_apps_SetupWizard" />
   <project path="packages/apps/SetupWizard" name="android_packages_apps_SetupWizard" remote="genie" />
+
+  <!-- frameworks/base: AgentHooks, Genie's hook point in system_server, and
+       AgentManagerService (`cmd genie_agent`). First hook: partial wake locks
+       in PowerManagerService (hear which apps keep the phone awake, and block
+       one). Lineage's full history plus Genie's commits; tracks genie-24.0. -->
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="genie"
+           groups="pdk-cw-fs,pdk-fs,sysui-studio" />
 </manifest>
